@@ -1,2 +1,55 @@
-# What I learned while developing this
+## What I learned while developing this
 
+- Returning variables inside modules can break.
+    - As an example, see this:
+        ```
+        function makeModule() {
+            let field = 0;
+            function updateField() {
+                field = field + 1;
+            }
+            return {
+                field,
+                updateField,
+            }
+        }
+        const module = makeModule();
+        module.field; // 0
+        module.updateField();
+        module.field; // 0
+        ```
+        - Accesses to `module.field` after `module.updateField()` returns the old value, because when `makeModule` returns the variable `module.field` is bound to the **value** of the variable `field` at that moment.
+        - Possible Solutions:
+            ```
+            function makeModule() {
+                const module = {
+                    field: 0;
+                };
+                function updateField() {
+                    module.field = module.field + 1;
+                }
+                return module;
+            }
+            const module = makeModule();
+            module.field; // 0
+            module.updateField();
+            module.field; // 1
+            ```
+            ```
+            function makeModule() {
+                let field = 0;
+                function getField() {
+                    return field;
+                }
+                function updateField() {
+                    field = field + 1;
+                }
+                return {
+                    getField,
+                    updateField,
+                };
+            }
+            const module = makeModule();
+            module.getField(); // 0
+            module.updateField();
+            module.getField(); // 1
