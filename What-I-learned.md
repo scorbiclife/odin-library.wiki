@@ -53,3 +53,5 @@
             module.getField(); // 0
             module.updateField();
             module.getField(); // 1
+            ```
+            - I chose the latter solution because I want to make a system that avoids this kind of errors completely.
