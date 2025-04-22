@@ -2,7 +2,7 @@
 
 - Returning variables inside modules can break.
     - As an example, see this:
-        ```
+        ```js
         function makeModule() {
             let field = 0;
             function updateField() {
@@ -20,7 +20,7 @@
         ```
         - Accesses to `module.field` after `module.updateField()` returns the old value, because when `makeModule` returns the variable `module.field` is bound to the **value** of the variable `field` at that moment.
         - Possible Solutions:
-            ```
+            ```js
             function makeModule() {
                 const module = {
                     field: 0;
@@ -35,7 +35,7 @@
             module.updateField();
             module.field; // 1
             ```
-            ```
+            ```js
             function makeModule() {
                 let field = 0;
                 function getField() {
